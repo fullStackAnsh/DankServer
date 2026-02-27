@@ -1,5 +1,17 @@
 const Url = require("../models/Url");
 
+//Health Checker
+exports.healthChecker = async (req,res) => {
+  try{
+    res.status(201).json({
+      message: "Server is running",
+    });
+  }
+  catch (error) {
+    res.status(500).json({ message: "Server error" });
+  }
+}
+
 // Create Short URL
 exports.createShortUrl = async (req, res) => {
   try {

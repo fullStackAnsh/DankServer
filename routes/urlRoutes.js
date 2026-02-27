@@ -3,7 +3,11 @@ const router = express.Router();
 const {
   createShortUrl,
   redirectToOriginal,
+  healthChecker
 } = require("../controllers/urlController");
+
+//Health Checkup
+router.get("/health",healthChecker);
 
 // POST - Create short URL
 router.post("/shorten", createShortUrl);
